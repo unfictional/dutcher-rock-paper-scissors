@@ -1,0 +1,544 @@
+/* =============================================
+   DUTCHER FAMILY ROCK PAPER SCISSORS - style.css
+   ============================================= */
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:         #1a1a2e;
+  --surface:    #16213e;
+  --card:       #0f3460;
+  --accent:     #e94560;
+  --accent2:    #f5a623;
+  --text:       #ffffff;
+  --muted:      #a0aec0;
+  --win:        #48bb78;
+  --lose:       #fc8181;
+  --tie:        #f6ad55;
+  --radius:     16px;
+  --shadow:     0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* --- App Container --- */
+#app {
+  width: 100%;
+  max-width: 600px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- Screens --- */
+.screen {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 30px 20px;
+  animation: fadeIn 0.35s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Titles --- */
+.title-emoji {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.25;
+  background: linear-gradient(135deg, #f5a623, #e94560);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  font-size: 1.05rem;
+  color: var(--muted);
+  text-align: center;
+  max-width: 420px;
+  line-height: 1.6;
+}
+
+/* --- Buttons: Base --- */
+.btn {
+  cursor: pointer;
+  border: none;
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-weight: 700;
+  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.12);
+}
+
+.btn:active {
+  transform: translateY(0px);
+  filter: brightness(0.95);
+}
+
+/* --- Button: Start / Action --- */
+.btn-start {
+  background: linear-gradient(135deg, #e94560, #c0392b);
+  color: #fff;
+  font-size: 1.2rem;
+  padding: 16px 52px;
+  box-shadow: 0 4px 20px rgba(233, 69, 96, 0.4);
+  letter-spacing: 0.5px;
+}
+
+/* --- Button: Choice (Rock / Paper / Scissors) --- */
+.choices {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.btn-choice {
+  background: var(--card);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 22px 28px;
+  font-size: 2.6rem;
+  border-radius: var(--radius);
+  border: 2px solid transparent;
+  box-shadow: var(--shadow);
+  min-width: 105px;
+  transition: all 0.2s ease;
+}
+
+.btn-choice span {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.btn-choice:hover {
+  border-color: var(--accent2);
+  background: #163a6e;
+  box-shadow: 0 0 24px rgba(245, 166, 35, 0.3);
+}
+
+/* --- Progress Bar --- */
+.progress-wrap {
+  width: 100%;
+  max-width: 500px;
+}
+
+.progress-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+  margin-bottom: 7px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.progress-bar {
+  background: var(--surface);
+  border-radius: 100px;
+  height: 13px;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #38a169, #68d391);
+  border-radius: 100px;
+  transition: width 0.6s ease;
+}
+
+/* --- Opponent Card --- */
+.opponent-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  text-align: center;
+  width: 100%;
+  max-width: 460px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.opponent-card.small {
+  padding: 18px 22px;
+}
+
+.opponent-emoji {
+  font-size: 3.8rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.opponent-card.small .opponent-emoji {
+  font-size: 2.6rem;
+}
+
+.opponent-name {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--accent2);
+  margin-bottom: 14px;
+}
+
+/* --- Speech Bubble --- */
+.speech-bubble {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.55;
+}
+
+/* --- Choose Prompt --- */
+.choose-prompt {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+/* --- Defeated List (in-game) --- */
+.defeated-list {
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
+  max-width: 460px;
+  line-height: 1.7;
+  padding: 12px 18px;
+  background: rgba(72, 187, 120, 0.07);
+  border-radius: 10px;
+  border: 1px solid rgba(72, 187, 120, 0.2);
+}
+
+.defeated-list strong {
+  color: var(--win);
+}
+
+/* --- Result Banner --- */
+.result-banner {
+  font-size: 1.6rem;
+  font-weight: 800;
+  padding: 14px 40px;
+  border-radius: var(--radius);
+  text-align: center;
+  width: 100%;
+  max-width: 460px;
+  letter-spacing: 0.5px;
+}
+
+.result-win {
+  background: linear-gradient(135deg, #276749, #48bb78);
+  box-shadow: 0 4px 24px rgba(72, 187, 120, 0.35);
+}
+
+.result-lose {
+  background: linear-gradient(135deg, #9b2c2c, #fc8181);
+  box-shadow: 0 4px 24px rgba(252, 129, 129, 0.35);
+}
+
+.result-tie {
+  background: linear-gradient(135deg, #b7791f, #f6ad55);
+  box-shadow: 0 4px 24px rgba(246, 173, 85, 0.35);
+}
+
+/* --- Choices Display (Result Screen) --- */
+.choices-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 460px;
+}
+
+.choice-box {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 20px 16px;
+  text-align: center;
+  flex: 1;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.choice-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  margin-bottom: 8px;
+}
+
+.choice-emoji {
+  font-size: 2.8rem;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.choice-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.vs-label {
+  font-size: 1.7rem;
+  font-weight: 900;
+  color: var(--accent);
+  text-shadow: 0 0 20px rgba(233, 69, 96, 0.5);
+  flex-shrink: 0;
+}
+
+/* --- Winner Screen --- */
+.winner-screen .title {
+  font-size: 3rem;
+}
+
+.defeated-all {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  max-width: 500px;
+}
+
+.defeated-badge {
+  background: linear-gradient(135deg, var(--card), #0a2540);
+  border: 1px solid rgba(245, 166, 35, 0.3);
+  border-radius: 100px;
+  padding: 7px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent2);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* =============================================
+   BATTLE SCREEN ANIMATION
+   ============================================= */
+
+.battle-screen {
+  gap: 28px;
+}
+
+.battle-title {
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: var(--accent);
+  text-shadow: 0 0 30px rgba(233, 69, 96, 0.7);
+  animation: battlePulse 0.55s ease infinite alternate;
+}
+
+@keyframes battlePulse {
+  from { transform: scale(1);    text-shadow: 0 0 20px rgba(233, 69, 96, 0.5); }
+  to   { transform: scale(1.07); text-shadow: 0 0 40px rgba(233, 69, 96, 0.9); }
+}
+
+.battle-arena {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 460px;
+}
+
+.battle-side {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 24px 16px;
+  text-align: center;
+  flex: 1;
+  box-shadow: var(--shadow);
+  border: 2px solid rgba(255, 255, 255, 0.08);
+}
+
+.battle-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}
+
+.battle-choice-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-top: 10px;
+  min-height: 20px;
+}
+
+.battle-emoji {
+  font-size: 3.6rem;
+  display: block;
+  line-height: 1.1;
+}
+
+/* Player emoji rocks back and forth */
+.player-battle-emoji {
+  animation: playerRock 0.5s ease-in-out infinite;
+}
+
+@keyframes playerRock {
+  0%   { transform: rotate(-14deg) translateY(0px); }
+  50%  { transform: rotate(14deg)  translateY(-8px); }
+  100% { transform: rotate(-14deg) translateY(0px); }
+}
+
+/* Opponent emoji pulses while spinning */
+.opponent-battle-emoji {
+  animation: opponentPulse 0.11s ease-in-out infinite;
+}
+
+@keyframes opponentPulse {
+  0%,100% { transform: scale(1); }
+  50%     { transform: scale(0.72); }
+}
+
+/* Opponent reveal pop when choice is shown */
+.opponent-battle-emoji.reveal {
+  animation: revealPop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes revealPop {
+  0%   { transform: scale(0.2) rotate(-20deg); opacity: 0.3; }
+  70%  { transform: scale(1.2) rotate(5deg);  opacity: 1;   }
+  100% { transform: scale(1)   rotate(0deg);  opacity: 1;   }
+}
+
+.battle-vs {
+  font-size: 1.7rem;
+  font-weight: 900;
+  color: var(--accent);
+  text-shadow: 0 0 20px rgba(233, 69, 96, 0.6);
+  flex-shrink: 0;
+  animation: battlePulse 0.55s ease infinite alternate;
+}
+
+/* Countdown text */
+.countdown {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--accent2);
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 0 0 20px rgba(245, 166, 35, 0.5);
+}
+
+.countdown.pop {
+  animation: countPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes countPop {
+  0%   { transform: scale(0.5) translateY(10px); opacity: 0.4; }
+  100% { transform: scale(1)   translateY(0px);  opacity: 1;   }
+}
+
+/* --- Mute Button --- */
+#mute-btn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  font-size: 1.3rem;
+  cursor: pointer;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, transform 0.15s ease;
+  box-shadow: var(--shadow);
+}
+
+#mute-btn:hover {
+  background: var(--accent);
+  transform: scale(1.1);
+}
+
+/* --- Responsive --- */
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.75rem;
+  }
+
+  .winner-screen .title {
+    font-size: 2.2rem;
+  }
+
+  .btn-choice {
+    padding: 16px 18px;
+    min-width: 88px;
+    font-size: 2rem;
+  }
+
+  .choices-display {
+    gap: 10px;
+  }
+
+  .choice-emoji {
+    font-size: 2.2rem;
+  }
+
+  .result-banner {
+    font-size: 1.25rem;
+    padding: 12px 20px;
+  }
+
+  .opponent-emoji {
+    font-size: 3rem;
+  }
+}
